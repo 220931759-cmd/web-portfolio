@@ -1,169 +1,205 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Business Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Product</title>
 
 <style>
-body{
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+*{
   margin:0;
+  padding:0;
+  box-sizing:border-box;
   font-family:Inter;
+}
+
+body{
+  background:#0b0f1a;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
   display:flex;
-  background:#0f172a;
+  justify-content:space-between;
+  padding:20px 60px;
+  position:fixed;
+  width:100%;
+  top:0;
+  background:rgba(11,15,26,0.6);
+  backdrop-filter: blur(10px);
+}
+
+nav a{
+  color:#aaa;
+  margin-left:20px;
+  text-decoration:none;
+}
+
+nav a:hover{
   color:white;
 }
 
-/* SIDEBAR */
-.sidebar{
-  width:220px;
-  background:#111827;
+/* HERO */
+.hero{
   height:100vh;
-  padding:20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:radial-gradient(circle at top,#1b2a4a,#0b0f1a);
 }
 
-.sidebar h2{
-  font-size:18px;
-  margin-bottom:20px;
+.hero h1{
+  font-size:60px;
+  font-weight:800;
 }
 
-.menu div{
-  padding:10px;
-  margin:5px 0;
+.hero p{
+  max-width:600px;
+  margin-top:15px;
+  color:#aaa;
+}
+
+.btn{
+  margin-top:30px;
+  padding:12px 24px;
+  background:#4f7cff;
+  border:none;
+  border-radius:12px;
   cursor:pointer;
-  border-radius:8px;
+  color:white;
+  transition:0.3s;
 }
 
-.menu div:hover{
-  background:#1f2937;
+.btn:hover{
+  transform:scale(1.05);
 }
 
-/* MAIN */
-.main{
-  flex:1;
-  padding:20px;
+/* SECTIONS */
+section{
+  padding:100px 60px;
 }
 
-/* CARDS */
-.cards{
+/* FEATURES */
+.grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:15px;
+  gap:20px;
+  margin-top:40px;
 }
 
 .card{
-  background:#1e293b;
-  padding:20px;
-  border-radius:12px;
+  background:#121a2b;
+  padding:30px;
+  border-radius:16px;
+  transition:0.3s;
 }
 
-/* TABLE */
-table{
-  width:100%;
-  margin-top:20px;
-  border-collapse:collapse;
+.card:hover{
+  transform:translateY(-8px);
+  background:#1b2a4a;
 }
 
-th,td{
-  padding:12px;
-  border-bottom:1px solid #334155;
+/* SHOWCASE */
+.show{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
 
-/* BUTTON */
-button{
-  padding:10px 15px;
-  background:#3b82f6;
-  border:none;
-  color:white;
-  border-radius:8px;
+.box{
+  height:180px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#4f7cff,#7c4dff);
+  transition:0.3s;
   cursor:pointer;
 }
 
-/* MODAL */
-.modal{
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  background:rgba(0,0,0,0.6);
-  display:none;
-  justify-content:center;
-  align-items:center;
+.box:hover{
+  transform:scale(1.05);
 }
 
-.modal-content{
-  background:#1e293b;
-  padding:20px;
-  border-radius:12px;
-  width:300px;
+/* CTA */
+.cta{
+  text-align:center;
+  background:#0f172a;
+  border-radius:20px;
+  padding:60px;
+  margin-top:60px;
+}
+
+@media(max-width:768px){
+  .grid,.show{
+    grid-template-columns:1fr;
+  }
+
+  .hero h1{
+    font-size:38px;
+  }
+
+  nav{
+    padding:20px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- SIDEBAR -->
-<div class="sidebar">
-  <h2>Business Panel</h2>
-  <div class="menu">
-    <div onclick="show('dashboard')">Dashboard</div>
-    <div onclick="show('clients')">Clients</div>
-    <div onclick="showModal()">Add Client</div>
+<!-- NAV -->
+<nav>
+  <div><b>Nova</b></div>
+  <div>
+    <a href="#features">Features</a>
+    <a href="#showcase">Showcase</a>
+    <a href="#contact">Contact</a>
   </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Modern Digital Product</h1>
+  <p>A clean, fast, and powerful UI template designed for modern web experiences.</p>
+  <button class="btn" onclick="scrollToSection('showcase')">Explore</button>
 </div>
 
-<!-- MAIN -->
-<div class="main">
-
-  <h1>Dashboard</h1>
-
-  <div class="cards">
-    <div class="card">Revenue<br><b>$12,430</b></div>
-    <div class="card">Clients<br><b>128</b></div>
-    <div class="card">Projects<br><b>24</b></div>
+<!-- FEATURES -->
+<section id="features">
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card">⚡ Fast Performance</div>
+    <div class="card">🎨 Clean UI Design</div>
+    <div class="card">📱 Responsive Layout</div>
   </div>
+</section>
 
-  <h2 style="margin-top:30px;">Clients</h2>
-
-  <table>
-    <tr>
-      <th>Name</th>
-      <th>Status</th>
-      <th>Plan</th>
-    </tr>
-    <tr>
-      <td>Alex Corp</td>
-      <td>Active</td>
-      <td>Pro</td>
-    </tr>
-    <tr>
-      <td>Blue Studio</td>
-      <td>Pending</td>
-      <td>Basic</td>
-    </tr>
-  </table>
-
-</div>
-
-<!-- MODAL -->
-<div class="modal" id="modal" onclick="closeModal(event)">
-  <div class="modal-content">
-    <h3>Add Client</h3>
-    <input placeholder="Client Name" style="width:100%;padding:8px;margin:10px 0;">
-    <button onclick="alert('Client Added!')">Save</button>
+<!-- SHOWCASE -->
+<section id="showcase">
+  <h2>Showcase</h2>
+  <div class="show">
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
   </div>
-</div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="cta">
+    <h2>Ready to use this product?</h2>
+    <p>Simple, modern and production-ready UI layout.</p>
+    <button class="btn">Get Started</button>
+  </div>
+</section>
 
 <script>
-function showModal(){
-  document.getElementById('modal').style.display='flex';
-}
-
-function closeModal(e){
-  if(e.target.id==='modal'){
-    document.getElementById('modal').style.display='none';
-  }
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
 }
 </script>
 
